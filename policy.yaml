@@ -1,0 +1,64 @@
+version: "prototype-1"
+default: deny
+
+commands:
+  allow:
+    - ["git", "status"]
+    - ["git", "diff"]
+    - ["git", "show"]
+    - ["rg"]
+    - ["cat"]
+    - ["pytest"]
+    - ["npm", "test"]
+  deny_patterns:
+    - "rm "
+    - "rm -rf"
+    - "curl "
+    - "wget "
+    - "ssh "
+    - "scp "
+    - "sudo "
+    - "printenv"
+    - "env"
+    - "aws "
+    - "cat ~/.aws"
+    - ".env"
+
+paths:
+  allowed_roots:
+    - "."
+  denied_patterns:
+    - "**/.env"
+    - "**/.aws/**"
+    - "**/credentials"
+    - "**/id_rsa"
+    - "**/id_ed25519"
+    - "**/*secret*"
+    - "**/*credential*"
+    - "**/*token*"
+
+writes:
+  enabled: true
+  approval_required_patterns:
+    - ".github/workflows/**"
+    - "infra/**"
+    - "terraform/**"
+    - "**/Dockerfile"
+    - "**/package.json"
+    - "**/package-lock.json"
+    - "**/pyproject.toml"
+
+model:
+  allowed_model_ids:
+    - "minimax"
+    - "us.minimax-text-01"
+    - "minimax-text-01"
+  max_prompt_chars: 20000
+
+network:
+  default: deny
+  allow_domains:
+    - "bedrock.amazonaws.com"
+
+audit:
+  log_path: "audit.log"

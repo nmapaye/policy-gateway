@@ -1,0 +1,7 @@
+{
+  "session_id": "example-session",
+  "command": ["git", "status"],
+  "cwd": ".",
+  "requires_network": false,
+  "writes_files": false
+}

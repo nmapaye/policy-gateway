@@ -1,0 +1,7 @@
+{
+  "session_id": "example-session",
+  "model_id": "minimax-text-01",
+  "prompt": "Write a short status update for the repository.",
+  "temperature": 0.2,
+  "max_tokens": 200
+}
