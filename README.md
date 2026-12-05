@@ -45,7 +45,7 @@ cd policy-gateway
 
 ## Bedrock Dry Run
 
-`DRY_RUN_BEDROCK=true` is the default. In dry-run mode, `/v1/model/bedrock` validates and redacts the request and returns the result locally, holding the AWS call until dry run is turned off:
+`DRY_RUN_BEDROCK=true` is the default. In dry-run mode, `/v1/model/bedrock` validates and redacts the request and returns it locally:
 
 ```json
 {
@@ -108,8 +108,8 @@ Configure OpenCode to use this gateway as the only path for side effects:
 - MiniMax model calls -> `POST /v1/model/bedrock`
 - returned tool or model text -> `POST /v1/scan/output`
 
-Send every request as structured JSON, shell commands included.
+Send requests as structured JSON.
 
-## Road to production
+## Status
 
-This is a prototype. Next on the list: authentication, mTLS, per-user policy overlays, streaming Bedrock responses, OS-level sandboxing, rate limits, distributed audit storage, approval workflow persistence, and a fully validated MiniMax provider payload schema.
+This is a prototype. Still to build: authentication, mTLS, per-user policy overlays, streaming Bedrock responses, OS-level sandboxing, rate limits, distributed audit storage, approval workflow persistence, and a fully validated MiniMax provider payload schema.
