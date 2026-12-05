@@ -6,10 +6,10 @@ The intended architecture is:
 
 1. OpenCode CLI proposes shell, file, network, or model calls.
 2. The CLI sends those structured requests to this local gateway.
-3. The gateway validates the request against `policy.yaml`, redacts secrets where needed, logs a JSONL audit event, and only then forwards allowed calls to the local executor or Bedrock Runtime.
+3. The gateway validates the request against `policy.yaml`, redacts secrets where needed, logs a JSONL audit event, and then forwards each allowed call to the local executor or Bedrock Runtime.
 4. Tool outputs and model outputs can be sent back through `/v1/scan/output` for scanning, redaction, and audit logging.
 
-Denied requests are never executed. The default policy stance is `deny`.
+Only allowed requests run, and the default policy stance is `deny`.
 
 ## Install
 
@@ -45,7 +45,7 @@ cd policy-gateway
 
 ## Bedrock Dry Run
 
-`DRY_RUN_BEDROCK=true` is the default. In dry-run mode, `/v1/model/bedrock` validates and redacts the request but does not call AWS:
+`DRY_RUN_BEDROCK=true` is the default. In dry-run mode, `/v1/model/bedrock` validates and redacts the request and returns the result locally, holding the AWS call until dry run is turned off:
 
 ```json
 {
@@ -108,8 +108,8 @@ Configure OpenCode to use this gateway as the only path for side effects:
 - MiniMax model calls -> `POST /v1/model/bedrock`
 - returned tool or model text -> `POST /v1/scan/output`
 
-Requests should be structured JSON. Do not send raw shell strings.
+Send every request as structured JSON, shell commands included.
 
-## Not Production Ready Yet
+## Road to production
 
-This is a prototype. It does not yet include authentication, mTLS, per-user policy overlays, streaming Bedrock responses, OS-level sandboxing, rate limits, distributed audit storage, approval workflow persistence, or a fully validated MiniMax provider payload schema.
+This is a prototype. Next on the list: authentication, mTLS, per-user policy overlays, streaming Bedrock responses, OS-level sandboxing, rate limits, distributed audit storage, approval workflow persistence, and a fully validated MiniMax provider payload schema.
